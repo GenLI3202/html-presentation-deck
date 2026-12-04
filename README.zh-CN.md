@@ -49,6 +49,14 @@
 
 ![放大图中的一部分，再退回](docs/images/motion-zoom.gif)
 
+### 三种外观：house、beamer、paper
+
+默认的 house 外观适合报告和定位类演讲。带公式的科研演讲可以用两套 LaTeX 风格的主题，引擎和动效不变：**beamer**（经典 Beamer：顶部导航条、底部三段脚线、带标题条的块）和 **paper**（论文排版：Computer Modern 衬线字体、公式编号、结论写成定理）。两套都带逐行聚焦的公式行、符号表、三线表、提纲页和每一部分之前的过渡页。用 `--theme` 选择；打开 [`assets/gallery/themes/beamer.html`](assets/gallery/themes/beamer.html) 和 [`paper.html`](assets/gallery/themes/paper.html) 就能试（内容是虚构的）。
+
+![beamer 主题下的九页样例](docs/images/theme-beamer.jpg)
+
+![paper 主题下的九页样例](docs/images/theme-paper.jpg)
+
 ### 逐步展开
 
 ← → 先走下一个展开步骤，再走下一页。结论框作为最后一步单独出现。流程可以每按一次加一步，并带步数标记。
@@ -121,6 +129,7 @@ git clone https://github.com/GenLI3202/html-presentation-deck ~/.claude/skills/h
 
 ```bash
 python3 scripts/init_deck.py my-talk --title "我的演讲"    # 复制起始模板并构建一次
+python3 scripts/init_deck.py my-talk --title "我的演讲" --lang zh --theme paper    # 用 paper 外观
 ```
 
 ## 目录
@@ -129,7 +138,8 @@ python3 scripts/init_deck.py my-talk --title "我的演讲"    # 复制起始模
 - `references/`：流程、写作规则、演讲稿结构、嵌入、备注与参考图、动效、交付、语言、PDF 分镜、常见坑。
 - `assets/template/`：引擎和起始幻灯片；`scripts/init_deck.py` 把它复制成新的演讲稿。
 - `scripts/check_deck.cjs`：检查溢出、重叠、报错、联网，并生成总览图。
-- `assets/gallery/`：动效图库演讲稿。
+- `assets/gallery/`：动效图库演讲稿；`assets/gallery/themes/`：beamer 和 paper 主题下的样例页。
+- `assets/themes/`：beamer、paper 两套主题、它们共用的科研组件和样例页；`scripts/set_theme.py` 把主题套到演讲稿上。
 - `docs/make-gifs.cjs`：用真实的演讲稿录制上面的图（需要 `puppeteer-core`、Chrome 和 ffmpeg）。
 
 ## 许可

@@ -49,6 +49,14 @@ Seven content situations, each with the transition that fits it: morph between a
 
 ![Zoom into a part of a picture and back](docs/images/motion-zoom.gif)
 
+### Three looks: house, beamer, paper
+
+The house look suits reports and positioning talks. For research talks with formulas there are two LaTeX-style themes with the same engine and motion: **beamer** (classic Beamer: navigation bar, footline, blocks with title bars) and **paper** (set like a journal paper: Computer Modern Roman, equation numbers, the key point as a theorem). Both add formula rows with a line walk, notation groups, booktabs tables, an outline and a section page before each part. Choose with `--theme`; open [`assets/gallery/themes/beamer.html`](assets/gallery/themes/beamer.html) and [`paper.html`](assets/gallery/themes/paper.html) to try them (fake content).
+
+![The nine sample slides in the beamer theme](docs/images/theme-beamer.jpg)
+
+![The nine sample slides in the paper theme](docs/images/theme-paper.jpg)
+
 ### Builds: one step at a time
 
 ← → moves the next build step first, then the next slide. The conclusion callout comes in as its own last step. A process can add one step per press, with a step counter.
@@ -121,6 +129,7 @@ Open `assets/gallery/preview.html` in a browser and press →: seven content sit
 
 ```bash
 python3 scripts/init_deck.py my-talk --title "My talk"    # copies the starter and builds it once
+python3 scripts/init_deck.py my-talk --title "My talk" --theme paper    # the same in the paper look
 ```
 
 ## Layout
@@ -129,7 +138,8 @@ python3 scripts/init_deck.py my-talk --title "My talk"    # copies the starter a
 - `references/`: workflow, writing rules, deck anatomy, embeds, notes and figures, motion, delivery, languages, PDF storyboard, pitfalls.
 - `assets/template/`: the engine and starter slides; `scripts/init_deck.py` copies it into a new deck.
 - `scripts/check_deck.cjs`: overflow, overlap, errors, network and contact-sheet check.
-- `assets/gallery/`: the motion gallery deck.
+- `assets/gallery/`: the motion gallery deck; `assets/gallery/themes/`: the sample slides in the beamer and paper themes.
+- `assets/themes/`: the beamer and paper themes, their shared research components and the sample slides; `scripts/set_theme.py` applies one to a deck.
 - `docs/make-gifs.cjs`: records the pictures above from the real decks (needs `puppeteer-core`, Chrome and ffmpeg).
 
 ## License

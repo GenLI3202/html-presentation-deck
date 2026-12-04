@@ -30,6 +30,9 @@ Send one compact proposal:
 
 Rules: one message per slide; titles state the finding, not the topic; a hinge slide connects the world to our
 work; each interactive page appears where it proves a claim. Ask the user to approve or change the structure.
+Propose the theme in the same message: house for reports and positioning talks, beamer or paper for research talks
+with formulas (themes.md); give the paths of the theme gallery pages. A research talk with parts gets an outline and
+a section page before each part.
 
 For a technology or product-positioning talk, check the storyline against three directions plus feasibility:
 - horizontal: competitors and other solutions today;
@@ -61,7 +64,8 @@ is approved. Send the term list first (gate). Then follow languages.md. Translat
 
 ## 3 · Build
 
-1. `python3 $SK/scripts/init_deck.py <deck> --title "…"` (add `--project-root` for the Browser preview config).
+1. `python3 $SK/scripts/init_deck.py <deck> --title "…" --theme <theme>` (add `--project-root` for the Browser preview
+   config). With beamer or paper, take the component markup from `assets/themes/sample/slides.html`.
 2. Copy embed pages into `embed/` and register each in `deck.config.json` `embeds` (embeds.md). Ask whether the
    embedded pages should take the deck style: it looks better, but rebuilding a page costs time and tokens.
 3. Write `src/slides.html` from the approved text. Start from the starter patterns (deck-anatomy.md); the block

@@ -44,10 +44,10 @@ The deck is HTML, not PowerPoint: a fixed 1920×1080 stage, one `<section class=
 | Step | What you do | Gate: ask the user |
 |---|---|---|
 | 0 Materials | Ask where the existing outputs are and which ones to use. Suggest copying the selection into `<deck>/materials/` and fill `materials/INDEX.md`. Say that a native Slides Artifact is faster when little interaction is needed. | Locations, scope, copy into one folder? |
-| 1 Storyline | Core argument (about 3 claims) → acts → slide list with minutes per slide and the material per slide. Positioning talks: check horizontal, vertical, lateral views and feasibility. Plan the reference figures. | Approve the structure and the time budget. |
+| 1 Storyline | Core argument (about 3 claims) → acts → slide list with minutes per slide and the material per slide. Positioning talks: check horizontal, vertical, lateral views and feasibility. Plan the reference figures. Propose the theme: house, beamer or paper (themes.md). | Approve the structure, the time budget and the theme. |
 | 2 Slide text | Per slide: title (states the finding), sub, body points, take, footer sources + evidence tags. STE. | "ok" per slide or per act, then implement. |
 | 2b Languages | Only when the talk needs a second language: term list first, then translate with `i18n.py todo`. | Approve the term list; review the translated deck. |
-| 3 Build | `init_deck.py`, write `slides.html`, configure embeds, draw figures (an illustration: illustrations.md), build, run `check_deck.cjs`. | — |
+| 3 Build | `init_deck.py --theme`, write `slides.html`, configure embeds, draw figures (an illustration: illustrations.md), build, run `check_deck.cjs`. | — |
 | 4 Notes | `notes.js`: Say / Points / End with / Limits / Sources / reference figures, in STE. | Review the notes of key slides. |
 | 5 Motion | Match each candidate slide to its content situation (motion.md table; show the gallery). Start with about three. | Pick the slides and effects. |
 | 6 Verify | Checker, contact sheet, click-through of every build, zoom and tour, presenter window. | — |
@@ -63,7 +63,8 @@ Set `SK=~/.claude/skills/html-presentation-deck`. Node scripts need `puppeteer-c
 install once with `npm i --prefix <scratch dir> puppeteer-core@23.11.1`, then run with `NODE_PATH=<scratch dir>/node_modules`.
 
 ```bash
-python3 $SK/scripts/init_deck.py <deck folder> --title "Title" [--lang zh] [--project-root <repo>]
+python3 $SK/scripts/init_deck.py <deck folder> --title "Title" [--lang zh] [--theme beamer|paper] [--project-root <repo>]
+python3 $SK/scripts/set_theme.py <deck> house|beamer|paper   # change the look of an existing deck, then rebuild
 python3 <deck>/src/figs_gen.py                 # after changing reference figures
 python3 <deck>/src/tex_fill.py                 # after changing a formula on a slide (<span class="tx" data-tex="…">)
 python3 <deck>/src/build.py                    # writes index.html (Artifact) and preview.html (offline)
@@ -93,7 +94,10 @@ wording online, declare the `db` and `user` capabilities on the first publish (d
 - [references/languages.md](references/languages.md): language switch (L): translation files, review, why edits never collide.
 - [references/illustrations.md](references/illustrations.md): optional illustrations drawn by Codex (needs a ChatGPT plan),
   placed under HTML labels and spotlights. Tell the user once that this option exists.
+- [references/themes.md](references/themes.md): the house, beamer and paper looks; research components (formula rows
+  with line walk, notation groups, tables), outline and section pages.
 - [references/pitfalls.md](references/pitfalls.md): problems already hit and their fixes. Read before debugging.
 
 Reference deck: `assets/gallery/` (19 slides, fake content) shows the motion patterns and the house style.
-Read it for patterns; do not copy its content.
+`assets/gallery/themes/beamer.html` and `paper.html` show the two research themes on the same nine sample slides.
+Read them for patterns; do not copy their content.
