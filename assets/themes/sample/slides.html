@@ -1,0 +1,344 @@
+<!-- Sample deck of the beamer and paper themes. Fake content: it shows the markup of each component.
+     Build it: init_deck.py <dir> --title "…" --theme paper, copy this file and notes.js into <dir>/src/,
+     then python3 src/tex_fill.py && python3 src/build.py. -->
+
+<!-- ===================== TITLE ===================== -->
+<section class="slide s-title" data-title="Title" data-act="Opening" data-time="0.5">
+  <div class="kick">Research update<i>·</i>Month Year</div>
+  <div class="main">
+    <h1>Can a hot-water store<br><span>move the load of a heat pump?</span></h1>
+    <p class="tag">A sample talk with fake content. It shows each part of the theme.</p>
+  </div>
+  <div class="who"><b>Author Name</b><br><span class="mut">Group · Institute</span></div>
+  <div class="pull">A heat pump with a 300 L store can run at night, when the price is low, and keep the house warm in the day. A linear programme plans the power for each hour. We test the plan on one cold week in simulation.</div>
+</section>
+
+<!-- ===================== OUTLINE ===================== -->
+<!-- ol.toc > li > b (part number) + span.toc-t (name) + em (time) + p.toc-c (claim) + ul (sections).
+     The same list, with li.done and li.now, is the body of each section page. -->
+<section class="slide outline" data-title="Outline" data-act="Opening" data-time="1">
+  <div class="kick">Opening</div>
+  <h2 class="ttl">Outline</h2>
+  <div class="body with-take">
+    <ol class="toc full">
+      <li><b>I</b><span class="toc-t">The question</span><em>5 min</em>
+        <p class="toc-c">Power is cheap at night, but the house needs most heat in the day. <strong>A store can move the load.</strong></p>
+        <ul><li>Price and demand</li><li>The heat pump and the store</li></ul></li>
+      <li><b>II</b><span class="toc-t">The model</span><em>8 min</em>
+        <p class="toc-c">A linear programme plans the power for each hour. <strong>Four constraints</strong> keep the store in its limits.</p>
+        <ul><li>Notation</li><li>Constraints</li><li>Objective</li></ul></li>
+      <li><b>III</b><span class="toc-t">Results</span><em>6 min</em>
+        <p class="toc-c">One cold week in simulation. The plan moves <strong>most of the load</strong> to the night.</p>
+        <ul><li>One day in detail</li><li>Cost of three methods</li></ul></li>
+      <li><b>IV</b><span class="toc-t">Next steps</span><em>2 min</em>
+        <p class="toc-c">What we decide and what we test next.</p></li>
+    </ol>
+  </div>
+  <div class="take" data-b="1" data-fx="fade"><span class="tk-l">Main line</span><p>A plan is useful only when the house stays warm. We count the <b>cost</b> and the <b>heat that is missing</b>.</p></div>
+  <div class="src"><span>Evidence tags in footers:</span><span class="ev p">Primary</span><span class="ev a">Academic</span><span class="ev n">Internal</span><span class="ev i">Inference</span><span class="ev v">To verify</span></div>
+</section>
+
+<!-- ===================== SECTION PAGE: one before each part ===================== -->
+<!-- li.done = parts already given, li.now = the part that starts (with its sections), plain li = parts to come.
+     No title, no footer, no builds. data-enter="fade" gives a calm change; the theme animates the entry. -->
+<section class="slide sec" data-title="Part II · The model" data-act="II · The model" data-time="0.3" data-enter="fade">
+  <div class="sec-hd">
+    <div class="sec-no">Part II of IV</div>
+    <h2 class="sec-t">The model</h2>
+    <p class="sec-q">One linear programme for the next 24 hours. This part gives the symbols, the constraints and the objective.</p>
+  </div>
+  <ol class="toc">
+    <li class="done"><b>I</b><span class="toc-t">The question</span><em>5 min</em></li>
+    <li class="now"><b>II</b><span class="toc-t">The model</span><em>8 min</em>
+      <ul><li>Notation</li><li>Constraints</li><li>Objective</li></ul></li>
+    <li><b>III</b><span class="toc-t">Results</span><em>6 min</em></li>
+    <li><b>IV</b><span class="toc-t">Next steps</span><em>2 min</em></li>
+  </ol>
+</section>
+
+<!-- ===================== NOTATION GROUPS ===================== -->
+<section class="slide" data-title="Notation" data-act="II · The model" data-time="2">
+  <div class="kick">Part II<i>·</i>Model<i>·</i>Notation</div>
+  <div class="story"><span>Question</span><span class="on">Model</span><span>Results</span><span>Next</span></div>
+  <h2 class="ttl">The plan has three kinds of symbols: sets, given inputs and decisions</h2>
+  <div class="body" style="margin-top:26px">
+    <div class="nt" style="grid-template-columns:0.8fr 1.15fr 1.05fr">
+      <div class="nt-g">
+        <h3>Sets and indices<small>when</small></h3>
+        <dl>
+          <dt><span class="tx" data-tex="t\in\mathcal T">…</span><!--/tx--></dt><dd><b>hours</b> of the plan; 24</dd>
+          <dt><span class="tx" data-tex="\Delta">…</span><!--/tx--></dt><dd>length of one step, 1 h</dd>
+          <dt><span class="tx" data-tex="T">…</span><!--/tx--></dt><dd>last hour of the plan</dd>
+        </dl>
+        <p class="body-s mut" style="margin-top:auto">One plan covers one day. A new plan starts each day at midnight.</p>
+      </div>
+      <div class="nt-g p">
+        <h3>Given inputs<small>the planner reads them · blue boxes</small></h3>
+        <dl>
+          <dt><span class="tx" data-tex="c_t">…</span><!--/tx--></dt><dd><b>price</b> of electric power in €/kWh</dd>
+          <dt><span class="tx" data-tex="d_t">…</span><!--/tx--></dt><dd><b>heat demand</b> of the house in kWh</dd>
+          <dt><span class="tx" data-tex="\mathrm{COP}_t">…</span><!--/tx--></dt><dd><b>coefficient of performance</b>: heat out ÷ power in</dd>
+          <dt><span class="tx" data-tex="\overline P">…</span><!--/tx--></dt><dd><b>power limit</b> of the heat pump, 3 kW</dd>
+          <dt><span class="tx" data-tex="[\underline S,\overline S]">…</span><!--/tx--></dt><dd><b>store limits</b>, 4–20 kWh of heat</dd>
+          <dt><span class="tx" data-tex="\lambda">…</span><!--/tx--></dt><dd>cost of one kWh of missing heat</dd>
+        </dl>
+      </div>
+      <div class="nt-g v">
+        <h3>Decision variables<small>the planner chooses them · red boxes</small></h3>
+        <dl>
+          <dt><span class="tx" data-tex="p_t\ge 0">…</span><!--/tx--></dt><dd><b>electric power</b> of the heat pump in hour <span class="tx" data-tex="t">…</span><!--/tx--></dd>
+          <dt><span class="tx" data-tex="S_t">…</span><!--/tx--></dt><dd><b>heat in the store</b> at the start of hour <span class="tx" data-tex="t">…</span><!--/tx--></dd>
+          <dt><span class="tx" data-tex="u_t\ge 0">…</span><!--/tx--></dt><dd><b>missing heat</b>: the part of <span class="tx" data-tex="d_t">…</span><!--/tx--> that the house does not get</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>Sources</b><span>Sample text, not a real study</span><span class="ev i">Inference</span></div>
+</section>
+
+<!-- ===================== FORMULA ROWS WITH A LINE WALK ===================== -->
+<!-- .mx > .mx-row > .mx-f (tag + formula) + .mx-x (reading). data-spot="n" on each row: step n lights row n.
+     The take comes as the last step, so the complete slide shows nothing dimmed. --mxs sets the formula size. -->
+<section class="slide" data-title="Constraints" data-act="II · The model" data-time="3">
+  <div class="kick">Part II<i>·</i>Model<i>·</i>Constraints</div>
+  <div class="story"><span>Question</span><span class="on">Model</span><span>Results</span><span>Next</span></div>
+  <h2 class="ttl">Four constraints keep the heat pump and the store inside their limits</h2>
+  <div class="body with-take" style="margin-top:20px">
+    <div class="mx" style="--mxs:30px">
+      <div class="mx-row" data-spot="1">
+        <div class="mx-f"><span class="mx-tag"><b>C1</b>power limit</span><span class="tx d" data-tex="0\le\cx{power}{p_t}\le\cb{limit}{\overline P}">…</span><!--/tx--></div>
+        <div class="mx-x">The heat pump runs between zero and its limit.</div>
+      </div>
+      <div class="mx-row" data-spot="2">
+        <div class="mx-f"><span class="mx-tag"><b>C2</b>store balance</span><span class="tx d" data-tex="\cx{store}{S_{t+1}}=S_t+\cg{heat made}{\mathrm{COP}_t\,p_t\,\Delta}-\cb{demand}{d_t}+\cx{missing}{u_t}">…</span><!--/tx--></div>
+        <div class="mx-x">The store gets the heat that the pump makes and gives the heat that the house uses.<small>The heat loss of the store is not in this sample.</small></div>
+      </div>
+      <div class="mx-row" data-spot="3">
+        <div class="mx-f"><span class="mx-tag"><b>C3</b>store limits</span><span class="tx d" data-tex="\cb{lower limit}{\underline S}\ \le\ S_t\ \le\ \cb{upper limit}{\overline S}">…</span><!--/tx--></div>
+        <div class="mx-x">The water stays between 35 °C and 60 °C.</div>
+      </div>
+      <div class="mx-row" data-spot="4">
+        <div class="mx-f"><span class="mx-tag"><b>C4</b>end of the day</span><span class="tx d" data-tex="S_T\ \ge\ \cb{start}{S_0}">…</span><!--/tx--></div>
+        <div class="mx-x">The store ends the day with the heat it had at the start.<small>Without C4, the plan empties the store at the end of each day.</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="take" data-b="5" data-fx="fade"><span class="tk-l">Key point</span><p>Only <b>C2</b> connects the hours. The other rows apply to each hour alone.</p></div>
+  <div class="src"><b>Sources</b><span>Sample text, not a real study</span><span class="ev i">Inference</span><div class="lg" style="margin-left:auto"><span><i class="p"></i>given input</span><span><i class="v"></i>decision variable</span><span><i class="d"></i>derived quantity</span></div></div>
+</section>
+
+<!-- ===================== FORMULA ROWS ABOVE A STRIP OF FACTS ===================== -->
+<section class="slide" data-title="Objective" data-act="II · The model" data-time="2">
+  <div class="kick">Part II<i>·</i>Model<i>·</i>Objective</div>
+  <div class="story"><span>Question</span><span class="on">Model</span><span>Results</span><span>Next</span></div>
+  <h2 class="ttl">The plan buys power in the cheap hours and keeps the house warm</h2>
+  <div class="body" style="margin-top:20px">
+    <div class="mxwrap">
+      <div class="mx">
+        <div class="mx-row">
+          <div class="mx-f"><span class="mx-tag"><b>O1</b>cost of one day</span><span class="tx d" data-tex="\min\ \sum_{t\in\mathcal T}\cb{price}{c_t}\,\cx{power}{p_t}\,\Delta\ +\ \cb{penalty}{\lambda}\sum_{t\in\mathcal T}\cx{missing}{u_t}">…</span><!--/tx--></div>
+          <div class="mx-x">The first sum is the cost of power. The second sum makes missing heat expensive.</div>
+        </div>
+        <div class="mx-row">
+          <div class="mx-f"><span class="mx-tag"><b>O2</b>size of the penalty</span><span class="tx d" data-tex="\lambda\ \gg\ \max_{t}\ \frac{c_t}{\mathrm{COP}_t}">…</span><!--/tx--></div>
+          <div class="mx-x">One kWh of missing heat costs more than one kWh of heat from the pump.<small>So the plan uses <span class="tx" data-tex="u_t">…</span><!--/tx--> only when no plan can meet the demand.</small></div>
+        </div>
+      </div>
+      <div class="mx-foot">
+        <div><b>Type of problem</b>A <span class="hl">linear programme</span> with 72 variables.</div>
+        <div><b>Solve time</b>Less than 0.1 s on a laptop.</div>
+        <div><b>Penalty</b><span class="tx" data-tex="\lambda=10">…</span><!--/tx--> € for each kWh of missing heat.</div>
+        <div><b>Status</b>All values are sample values.</div>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>Sources</b><span>Sample text, not a real study</span><span class="ev i">Inference</span><div class="lg" style="margin-left:auto"><span><i class="p"></i>given input</span><span><i class="v"></i>decision variable</span><span><i class="d"></i>derived quantity</span></div></div>
+</section>
+
+<!-- ===================== FIGURE WITH REGION FRAMES ===================== -->
+<!-- .figspot holds the figure (an img or an inline svg) and one i.fs per region (left, top, width, height in %).
+     data-at="n" shows frame n and text panel n at step n; panel 0 is the hint before the first step. -->
+<section class="slide" data-title="One day in detail" data-act="III · Results" data-time="2">
+  <div class="kick">Part III<i>·</i>Results<i>·</i>One day</div>
+  <div class="story"><span>Question</span><span>Model</span><span class="on">Results</span><span>Next</span></div>
+  <h2 class="ttl">The heat pump runs at night and the store carries the day</h2>
+  <div class="body with-take" style="display:grid;grid-template-columns:920px 1fr;gap:44px;margin-top:24px">
+    <div class="fig" style="flex:none">
+      <div class="figspot">
+        <svg viewBox="0 0 900 560" role="img" aria-label="Three panels for one winter day: price, heat pump power and heat in the store, against the hour of the day">
+        <text x="80" y="34" style="fill:var(--ink);font-size:19px;font-weight:700">Price (€/kWh)</text>
+        <line x1="80" y1="226.0" x2="470" y2="226.0" style="stroke:var(--rule);stroke-width:1"/>
+        <text x="70" y="232.0" text-anchor="end" style="fill:var(--ink2);font-size:17px">0.0</text>
+        <line x1="80" y1="154.0" x2="470" y2="154.0" style="stroke:var(--rule);stroke-width:1"/>
+        <text x="70" y="160.0" text-anchor="end" style="fill:var(--ink2);font-size:17px">0.2</text>
+        <line x1="80" y1="82.0" x2="470" y2="82.0" style="stroke:var(--rule);stroke-width:1"/>
+        <text x="70" y="88.0" text-anchor="end" style="fill:var(--ink2);font-size:17px">0.4</text>
+        <line x1="80.0" y1="226" x2="80.0" y2="232" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+        <text x="80.0" y="252" text-anchor="middle" style="fill:var(--ink2);font-size:17px">0</text>
+        <line x1="177.5" y1="226" x2="177.5" y2="232" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+        <text x="177.5" y="252" text-anchor="middle" style="fill:var(--ink2);font-size:17px">6</text>
+        <line x1="275.0" y1="226" x2="275.0" y2="232" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+        <text x="275.0" y="252" text-anchor="middle" style="fill:var(--ink2);font-size:17px">12</text>
+        <line x1="372.5" y1="226" x2="372.5" y2="232" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+        <text x="372.5" y="252" text-anchor="middle" style="fill:var(--ink2);font-size:17px">18</text>
+        <line x1="470.0" y1="226" x2="470.0" y2="232" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+        <text x="470.0" y="252" text-anchor="middle" style="fill:var(--ink2);font-size:17px">24</text>
+        <path d="M80 46V226H470" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+        <path d="M80.0 161.2H96.2V161.2H112.5V161.2H128.8V161.2H145.0V161.2H161.2V161.2H177.5V125.2H193.8V125.2H210.0V110.8H226.2V110.8H242.5V110.8H258.8V110.8H275.0V110.8H291.2V110.8H307.5V110.8H323.8V110.8H340.0V110.8H356.2V74.8H372.5V74.8H388.8V74.8H405.0V74.8H421.2V146.8H437.5V146.8H453.8V146.8H470.0" style="stroke:var(--ink);stroke-width:2.6;fill:none"/>
+        <text x="80" y="304" style="fill:var(--ink);font-size:19px;font-weight:700">Heat pump power (kW)</text>
+        <line x1="80" y1="496.0" x2="470" y2="496.0" style="stroke:var(--rule);stroke-width:1"/>
+        <text x="70" y="502.0" text-anchor="end" style="fill:var(--ink2);font-size:17px">0</text>
+        <line x1="80" y1="444.6" x2="470" y2="444.6" style="stroke:var(--rule);stroke-width:1"/>
+        <text x="70" y="450.6" text-anchor="end" style="fill:var(--ink2);font-size:17px">1</text>
+        <line x1="80" y1="393.1" x2="470" y2="393.1" style="stroke:var(--rule);stroke-width:1"/>
+        <text x="70" y="399.1" text-anchor="end" style="fill:var(--ink2);font-size:17px">2</text>
+        <line x1="80" y1="341.7" x2="470" y2="341.7" style="stroke:var(--rule);stroke-width:1"/>
+        <text x="70" y="347.7" text-anchor="end" style="fill:var(--ink2);font-size:17px">3</text>
+        <line x1="80.0" y1="496" x2="80.0" y2="502" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+        <text x="80.0" y="522" text-anchor="middle" style="fill:var(--ink2);font-size:17px">0</text>
+        <line x1="177.5" y1="496" x2="177.5" y2="502" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+        <text x="177.5" y="522" text-anchor="middle" style="fill:var(--ink2);font-size:17px">6</text>
+        <line x1="275.0" y1="496" x2="275.0" y2="502" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+        <text x="275.0" y="522" text-anchor="middle" style="fill:var(--ink2);font-size:17px">12</text>
+        <line x1="372.5" y1="496" x2="372.5" y2="502" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+        <text x="372.5" y="522" text-anchor="middle" style="fill:var(--ink2);font-size:17px">18</text>
+        <line x1="470.0" y1="496" x2="470.0" y2="502" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+        <text x="470.0" y="522" text-anchor="middle" style="fill:var(--ink2);font-size:17px">24</text>
+        <path d="M80 316V496H470" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+        <rect x="82.0" y="341.7" width="12.2" height="154.3" style="fill:var(--accent)"/>
+        <rect x="98.2" y="341.7" width="12.2" height="154.3" style="fill:var(--accent)"/>
+        <rect x="114.5" y="341.7" width="12.2" height="154.3" style="fill:var(--accent)"/>
+        <rect x="130.8" y="341.7" width="12.2" height="154.3" style="fill:var(--accent)"/>
+        <rect x="147.0" y="352.0" width="12.2" height="144.0" style="fill:var(--accent)"/>
+        <rect x="163.2" y="362.3" width="12.2" height="133.7" style="fill:var(--accent)"/>
+        <rect x="179.5" y="434.3" width="12.2" height="61.7" style="fill:var(--accent)"/>
+        <rect x="195.8" y="454.9" width="12.2" height="41.1" style="fill:var(--accent)"/>
+        <rect x="212.0" y="465.1" width="12.2" height="30.9" style="fill:var(--accent)"/>
+        <rect x="228.2" y="470.3" width="12.2" height="25.7" style="fill:var(--accent)"/>
+        <rect x="244.5" y="475.4" width="12.2" height="20.6" style="fill:var(--accent)"/>
+        <rect x="260.8" y="475.4" width="12.2" height="20.6" style="fill:var(--accent)"/>
+        <rect x="277.0" y="470.3" width="12.2" height="25.7" style="fill:var(--accent)"/>
+        <rect x="293.2" y="470.3" width="12.2" height="25.7" style="fill:var(--accent)"/>
+        <rect x="309.5" y="465.1" width="12.2" height="30.9" style="fill:var(--accent)"/>
+        <rect x="325.8" y="460.0" width="12.2" height="36.0" style="fill:var(--accent)"/>
+        <rect x="342.0" y="449.7" width="12.2" height="46.3" style="fill:var(--accent)"/>
+        <rect x="423.2" y="413.7" width="12.2" height="82.3" style="fill:var(--accent)"/>
+        <rect x="439.5" y="372.6" width="12.2" height="123.4" style="fill:var(--accent)"/>
+        <rect x="455.8" y="362.3" width="12.2" height="133.7" style="fill:var(--accent)"/>
+        <text x="275.0" y="548" text-anchor="middle" style="fill:var(--ink2);font-size:17px">hour of the day</text>
+        <text x="590" y="34" style="fill:var(--ink);font-size:19px;font-weight:700">Heat in the store (kWh)</text>
+        <line x1="590" y1="496.0" x2="880" y2="496.0" style="stroke:var(--rule);stroke-width:1"/>
+        <text x="580" y="502.0" text-anchor="end" style="fill:var(--ink2);font-size:17px">0</text>
+        <line x1="590" y1="421.0" x2="880" y2="421.0" style="stroke:var(--rule);stroke-width:1"/>
+        <text x="580" y="427.0" text-anchor="end" style="fill:var(--ink2);font-size:17px">4</text>
+        <line x1="590" y1="346.0" x2="880" y2="346.0" style="stroke:var(--rule);stroke-width:1"/>
+        <text x="580" y="352.0" text-anchor="end" style="fill:var(--ink2);font-size:17px">8</text>
+        <line x1="590" y1="271.0" x2="880" y2="271.0" style="stroke:var(--rule);stroke-width:1"/>
+        <text x="580" y="277.0" text-anchor="end" style="fill:var(--ink2);font-size:17px">12</text>
+        <line x1="590" y1="196.0" x2="880" y2="196.0" style="stroke:var(--rule);stroke-width:1"/>
+        <text x="580" y="202.0" text-anchor="end" style="fill:var(--ink2);font-size:17px">16</text>
+        <line x1="590" y1="121.0" x2="880" y2="121.0" style="stroke:var(--rule);stroke-width:1"/>
+        <text x="580" y="127.0" text-anchor="end" style="fill:var(--ink2);font-size:17px">20</text>
+        <line x1="590" y1="46.0" x2="880" y2="46.0" style="stroke:var(--rule);stroke-width:1"/>
+        <text x="580" y="52.0" text-anchor="end" style="fill:var(--ink2);font-size:17px">24</text>
+        <line x1="590.0" y1="496" x2="590.0" y2="502" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+        <text x="590.0" y="522" text-anchor="middle" style="fill:var(--ink2);font-size:17px">0</text>
+        <line x1="662.5" y1="496" x2="662.5" y2="502" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+        <text x="662.5" y="522" text-anchor="middle" style="fill:var(--ink2);font-size:17px">6</text>
+        <line x1="735.0" y1="496" x2="735.0" y2="502" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+        <text x="735.0" y="522" text-anchor="middle" style="fill:var(--ink2);font-size:17px">12</text>
+        <line x1="807.5" y1="496" x2="807.5" y2="502" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+        <text x="807.5" y="522" text-anchor="middle" style="fill:var(--ink2);font-size:17px">18</text>
+        <line x1="880.0" y1="496" x2="880.0" y2="502" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+        <text x="880.0" y="522" text-anchor="middle" style="fill:var(--ink2);font-size:17px">24</text>
+        <path d="M590 46V496H880" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+        <line x1="590" y1="421.0" x2="880" y2="421.0" style="stroke:var(--d1);stroke-width:1.6;stroke-dasharray:7 6"/>
+        <line x1="590" y1="121.0" x2="880" y2="121.0" style="stroke:var(--d1);stroke-width:1.6;stroke-dasharray:7 6"/>
+        <text x="876" y="111.0" text-anchor="end" style="fill:var(--d1);font-size:16px">upper limit</text>
+        <text x="876" y="443.0" text-anchor="end" style="fill:var(--d1);font-size:16px">lower limit</text>
+        <polyline points="590.0,346.0 602.1,312.2 614.2,278.5 626.2,244.8 638.3,212.9 650.4,182.9 662.5,158.5 674.6,173.5 686.7,194.1 698.8,214.8 710.8,231.6 722.9,246.6 735.0,259.8 747.1,272.9 759.2,287.9 771.2,304.8 783.3,325.4 795.4,347.9 807.5,372.2 819.6,392.9 831.7,406.0 843.8,409.8 855.8,387.2 867.9,364.8 880.0,346.0" style="stroke:var(--ink);stroke-width:2.6;fill:none"/>
+        <text x="735.0" y="548" text-anchor="middle" style="fill:var(--ink2);font-size:17px">hour of the day</text>
+        </svg>
+        <i class="fs" data-at="1" style="left:0.5%;top:0.5%;width:54.5%;height:45%"></i>
+        <i class="fs" data-at="2" style="left:0.5%;top:48.5%;width:54.5%;height:51%"></i>
+        <i class="fs" data-at="3" style="left:56%;top:0.5%;width:43.5%;height:99%"></i>
+      </div>
+      <p class="figcap">One winter day of the sample house: price, heat pump power and heat in the store. Fake data.</p>
+    </div>
+    <div class="blk" style="min-height:0">
+      <div class="blk-k">One winter day</div>
+      <div class="bubs" style="height:330px;flex:none">
+        <div class="bub hint" data-at="0"><div class="label">Press →</div><p class="body-m mut">Three panels, one after the other.</p></div>
+        <div class="bub" data-at="1"><div class="label">1 · Price</div><p class="body-m">Power costs <b>0.18 €/kWh</b> at night and <b>0.42 €/kWh</b> at the evening peak.</p></div>
+        <div class="bub" data-at="2"><div class="label">2 · Power</div><p class="body-m">The pump runs near its limit from 0 h to 6 h. It stops in the <b>peak hours</b>.</p></div>
+        <div class="bub" data-at="3"><div class="label">3 · Store</div><p class="body-m">The store fills at night and gives heat in the day. It stays <b>inside its limits</b>.</p></div>
+      </div>
+      <p class="insbox" style="margin-top:auto"><b>Check:</b> the house gets all the heat it needs on this day.</p>
+    </div>
+  </div>
+  <div class="take" data-b="4" data-fx="fade"><span class="tk-l">Key point</span><p>The plan moves <b>56 %</b> of the power to the hours from 0 h to 6 h.</p></div>
+  <div class="src"><b>Sources</b><span>Sample simulation, fake data</span><span class="ev i">Inference</span></div>
+</section>
+
+<!-- ===================== TABLE BESIDE A LIST, TAKE AT TOP RIGHT ===================== -->
+<section class="slide" data-title="Cost of three methods" data-act="III · Results" data-time="2">
+  <div class="kick">Part III<i>·</i>Results<i>·</i>One week</div>
+  <div class="story"><span>Question</span><span>Model</span><span class="on">Results</span><span>Next</span></div>
+  <h2 class="ttl">The plan costs less than the two simple rules</h2>
+  <p class="sub">One cold week in simulation. Same house, same weather, same prices for each method.</p>
+  <div class="take tr" data-b="1" data-fx="fade"><span class="tk-l">Key point</span><p>The plan saves <b>30 %</b> of the cost and no heat is missing.</p></div>
+  <div class="body" style="margin-top:26px">
+    <div class="cols" style="grid-template-columns:1.45fr 1fr">
+      <div class="blk">
+        <div class="blk-k"><b>1</b> · Results of one week</div>
+        <table class="pt">
+          <thead><tr><th>Method</th><th>Cost</th><th>Missing heat</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td class="k">No store</td><td class="n">41.2 €</td><td class="n">0.0 kWh</td><td><span class="st pub">pass</span></td></tr>
+            <tr><td class="k">Night only</td><td class="n">30.5 €</td><td class="n">3.1 kWh</td><td><span class="st prx">near limit</span></td></tr>
+            <tr><td class="k hot">Plan (LP)</td><td class="n hot">28.7 €</td><td class="n hot">0.0 kWh</td><td class="hot"><span class="st pub">pass</span></td></tr>
+          </tbody>
+        </table>
+        <p class="figcap">"No store": the pump follows the demand. "Night only": the pump runs from 0 h to 6 h at full power.</p>
+      </div>
+      <div class="blk">
+        <div class="blk-k"><b>2</b> · What the numbers show</div>
+        <ul class="u-list">
+          <li>"Night only" is cheap but the house gets <b>too little heat</b> on the coldest day.</li>
+          <li>The plan uses the day hours only when the store is low.</li>
+          <li>The cost difference comes from the <b>evening peak</b>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>Sources</b><span>Sample simulation, fake data</span><span class="ev i">Inference</span><span class="ev v">To verify</span></div>
+</section>
+
+<!-- ===================== CONCLUSIONS: insight → number → decision ===================== -->
+<section class="slide" data-title="Next steps" data-act="IV · Next steps" data-time="2">
+  <div class="kick">Part IV<i>·</i>Next steps</div>
+  <div class="story"><span>Question</span><span>Model</span><span>Results</span><span class="on">Next</span></div>
+  <h2 class="ttl">Three findings and what we do with them</h2>
+  <div class="body with-take" style="margin-top:24px">
+    <div class="icards">
+      <article data-b="1" data-fx="fade">
+        <div class="ic-top"><div class="ic-n">1</div><h3>The store <em>moves the load</em></h3>
+          <ul class="ic-why"><li>Same house and weather for each method.</li><li>One cold week.</li></ul>
+          <div class="ic-num">56 %<small>of the power at night</small></div><p>The price at night is 0.18 €/kWh.</p></div>
+        <div class="ic-dec"><b>Keep the 300 L store.</b><p>A larger store gives less than 3 % more.</p></div>
+      </article>
+      <article data-b="2" data-fx="fade">
+        <div class="ic-top"><div class="ic-n">2</div><h3>Simple rules <em>miss heat</em></h3>
+          <ul class="ic-why"><li>"Night only" fails on the coldest day.</li><li>The plan does not fail.</li></ul>
+          <div class="ic-num">3.1<small>kWh of missing heat in one week</small></div><p>All of it on one day.</p></div>
+        <div class="ic-dec"><b>Use the plan, not a fixed rule.</b><p>The plan needs a price and a weather forecast.</p></div>
+      </article>
+      <article data-b="3" data-fx="fade">
+        <div class="ic-top"><div class="ic-n">3</div><h3>Errors in the <em>forecast</em></h3>
+          <div class="pend"><b>To fill</b>Runs with forecast errors are not complete.</div></div>
+      </article>
+    </div>
+  </div>
+  <div class="take" data-b="4" data-fx="fade"><span class="tk-l">Next</span><p>Test the plan with <b>forecast errors</b>. Then decide if it goes into the field test.</p></div>
+  <div class="src"><b>Sources</b><span>Sample simulation, fake data</span><span class="ev i">Inference</span></div>
+</section>
