@@ -1,0 +1,33 @@
+{
+  "label": "Paper serif",
+  "about": "Set like a journal paper: Computer Modern Roman (the face of the formulas), running head, equation numbers, the callout as a theorem, booktabs tables, book-style table of contents.",
+  "fonts": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap",
+  "tokens": {
+    "--paper": "#ffffff",
+    "--ink": "#151515",
+    "--ink2": "#454545",
+    "--ink3": "#7a7a7a",
+    "--rule": "#d6d6d6",
+    "--tint": "#f5f5f3",
+    "--tint2": "#eaeae6",
+    "--accent": "#a3192f",
+    "--accent-soft": "#f8e9eb",
+    "--amber": "#8a5a00",
+    "--amber-soft": "#f7efdf",
+    "--ok": "#2d6a3e",
+    "--d1": "#1f4e8c",
+    "--d2": "#6b4aa8",
+    "--d3": "#d9691c",
+    "--d4": "#6e6e6e",
+    "--sans": "KaTeX_Main,\"Latin Modern Roman\",\"CMU Serif\",\"Times New Roman\",serif",
+    "--mono": "\"IBM Plex Mono\",ui-monospace,Menlo,monospace",
+    "--num": "KaTeX_Main,\"Times New Roman\",serif"
+  },
+  "tokens_zh": {
+    "--sans": "KaTeX_Main,\"Times New Roman\",\"Songti SC\",STSong,\"Noto Serif SC\",SimSun,serif",
+    "--t-abstract": "\"摘要\"",
+    "--t-finding": "\"发现 \"",
+    "--t-decision": "\"决定\""
+  },
+  "defaults": {}
+}

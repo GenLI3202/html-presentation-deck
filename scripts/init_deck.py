@@ -1,9 +1,11 @@
 """Create a new HTML deck from the skill template.
 
-    python3 init_deck.py <deck folder> --title "Deck title" [--lang en|zh] [--translate zh] [--project-root <dir>] [--port 8791]
+    python3 init_deck.py <deck folder> --title "Deck title" [--lang en|zh] [--translate zh] [--theme house|beamer|paper]
+                         [--project-root <dir>] [--port 8791]
 
 --lang is the source language (slides.html, notes.js). --translate adds languages with a switch (L key):
 it creates src/i18n/<lang>.txt and src/notes_<lang>.js to fill; python3 src/i18n.py todo <lang> lists the work.
+--theme sets the look (house = the default; beamer and paper for research talks; see references/themes.md).
 
 Creates <deck folder> with src/, embed/, pdf/, materials/INDEX.md and deck.config.json, then builds once.
 With --project-root, adds a "deck" entry to <project-root>/.claude/launch.json for the Browser preview.
@@ -16,6 +18,8 @@ import re
 import shutil
 import subprocess
 import sys
+
+import set_theme
 
 SKILL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATE = os.path.join(SKILL, "assets", "template")
@@ -85,6 +89,7 @@ def main() -> None:
     ap.add_argument("--title", required=True)
     ap.add_argument("--lang", choices=["en", "zh"], default="en")
     ap.add_argument("--translate", default="", help="comma list of extra languages, for example zh")
+    ap.add_argument("--theme", choices=["house"] + set_theme.names(), default="house")
     ap.add_argument("--project-root")
     ap.add_argument("--port", type=int, default=8791)
     a = ap.parse_args()
@@ -115,13 +120,16 @@ def main() -> None:
         json.dump(cfg, f, indent=2, ensure_ascii=False)
         f.write("\n")
 
+    if a.theme != "house":
+        set_theme.apply(deck, a.theme)
+
     for x in extra:
         with open(os.path.join(deck, "src", "i18n", x + ".txt"), "w", encoding="utf8") as f:
             f.write(f"# {x} translation. Format: id|fingerprint|||text. Fill it from: python3 src/i18n.py todo {x}\n")
         notes_skeleton(deck, x)
     subprocess.run([sys.executable, os.path.join(deck, "src", "figs_gen.py")], check=True)
     subprocess.run([sys.executable, os.path.join(deck, "src", "build.py")], check=True)
-    print("deck created:", deck, "· languages:", ", ".join(cfg["languages"]))
+    print("deck created:", deck, "· languages:", ", ".join(cfg["languages"]), "· theme:", a.theme)
     for x in extra:
         print(f"translate: python3 {os.path.join(deck, 'src', 'i18n.py')} todo {x}")
     print("open", os.path.join(deck, "preview.html"), "to play it (no server needed)")

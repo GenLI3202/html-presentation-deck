@@ -1,0 +1,108 @@
+/* Research components, shared by the beamer and paper themes. set_theme.py puts this file, then the theme rules,
+   into src/css/theme.css. Prefixes: mx- formula rows, nt- notation groups, pt- tables, lg- legend, dg- diagrams.
+   Markup of each component: references/themes.md and assets/themes/sample/slides.html. */
+
+/* ---- formula rows: one grid for the slide, so the readings on the right align; tag + formula left, reading right ---- */
+.mx{display:grid;grid-template-columns:max-content minmax(260px,1fr);column-gap:48px;align-content:space-evenly;height:100%;min-height:0}
+.mx-row{display:contents}
+.mx{container-type:inline-size}
+.mx-row>.mx-f{position:relative;padding:8px 0 16px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.mx-row>.mx-f::after{content:"";position:absolute;left:0;bottom:0;width:100cqw;border-bottom:1.5px solid var(--rule)}   /* one rule across both columns: 100cqw is the width of .mx */
+.mx-row:last-child>.mx-f::after{display:none}
+.mx-row>.mx-x{align-self:center;padding:8px 0 16px;min-width:0}
+.mx-f{font-size:var(--mxs,34px)}
+.mx-f .katex-display{margin:0;text-align:left}
+.mx-f .katex-display>.katex{text-align:left}
+.mx-tag{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
+.mx-tag b{color:#fff;background:var(--ink);border-radius:5px;padding:1px 9px;font-weight:500;letter-spacing:.04em}
+.mx-tag b.v{background:var(--accent)} .mx-tag b.p{background:var(--d1)} .mx-tag b.o{background:var(--ok)}
+.mx-x{font-size:25px;line-height:1.34}
+.mx-x small{display:block;font-size:20px;line-height:1.35;color:var(--ink2);margin-top:6px}
+.mx-x b{font-weight:600}
+/* formula rows above a strip of short facts */
+.mxwrap{display:flex;flex-direction:column;gap:14px;height:100%;min-height:0}
+.mxwrap>.mx{flex:1 1 auto;height:auto}
+.body:has(.mxwrap){margin-bottom:94px}
+.mx-foot{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:30px;border-top:2.5px solid var(--ink);padding-top:12px;font-size:21px;line-height:1.34}
+.mx-foot>div>b:first-child{display:block;font-family:var(--mono);font-size:15px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--ink3);margin-bottom:3px}
+.mx-foot .hl{font-weight:600}
+/* the coloured boxes of \cx (decision variable), \cb (given input), \cg (derived quantity); macros in figs_gen.py */
+.katex .fcolorbox{border-width:2.5px!important;border-radius:6px}
+.tx .katex{white-space:nowrap}
+/* line walk: data-spot="n" on each .mx-row (or on its two cells); the lit row keeps its place, the other rows fade */
+.mx-f.spot-on,.mx-x.spot-on{transform:none;box-shadow:none}
+.mx-f.spot-dim,.mx-x.spot-dim{opacity:.26;filter:none}
+
+/* ---- legend of the box colours ---- */
+.lg{display:flex;gap:26px;font-size:17px;line-height:1.2;color:var(--ink2);align-items:center;font-family:var(--sans)}
+.lg span{white-space:nowrap}
+.lg i{display:inline-block;width:26px;height:17px;border:2.5px solid;border-radius:5px;margin-right:8px;vertical-align:-3px}
+.lg .v{border-color:var(--accent)} .lg .p{border-color:var(--d1)} .lg .d{border-color:var(--d4)}
+
+/* ---- notation groups: sets, inputs, variables ---- */
+.nt{display:grid;gap:24px;height:100%;min-height:0}
+.nt-g{background:#fff;border:1.5px solid var(--rule);border-top:6px solid var(--ink);border-radius:10px;padding:14px 22px 16px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.nt-g.v{border-top-color:var(--accent)} .nt-g.p{border-top-color:var(--d1)} .nt-g.d{border-top-color:var(--d4)}
+.nt-g h3{margin:0;font-size:29px;line-height:1.2;font-weight:700}
+.nt-g h3 small{display:block;font-family:var(--mono);font-size:14px;letter-spacing:.08em;text-transform:uppercase;font-weight:400;color:var(--ink3);margin-top:3px}
+.nt-g dl{display:grid;grid-template-columns:max-content 1fr;gap:11px 20px;margin:0;font-size:22px;line-height:1.3;align-items:baseline}
+.nt-g dt{font-size:26px;white-space:nowrap}
+.nt-g dd{margin:0;color:var(--ink2)}
+.nt-g dd b{color:var(--ink);font-weight:600}
+
+/* ---- tables ---- */
+table.pt{border-collapse:collapse;width:100%;font-size:23px;line-height:1.3}
+table.pt th{font-family:var(--mono);font-size:14.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--ink3);text-align:left;padding:5px 12px 7px;border-bottom:2.5px solid var(--ink);white-space:nowrap}
+table.pt td{padding:7px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.pt tr:last-child td{border-bottom:0}
+table.pt td.k{font-weight:600;white-space:nowrap}
+table.pt td.n{font-family:var(--num);font-size:28px;font-weight:600;white-space:nowrap;line-height:1.1}
+table.pt td.hot,table.pt th.hot{background:var(--accent-soft)}
+table.pt td.mut{color:var(--ink2)}
+table.pt.s{font-size:21px} table.pt.s td{padding:6px 10px} table.pt.s td.n{font-size:25px}
+/* wide tables: .gs starts a column group */
+table.pt td.gs,table.pt th.gs{border-left:2px solid var(--ink3)}
+table.pt.w{font-size:20px} table.pt.w td{padding:6px 9px} table.pt.w td.n{font-size:22px} table.pt.w th{padding:4px 9px 6px;white-space:normal}
+table.pt.w td.k{white-space:normal}
+table.pt.w thead tr:first-child th{border-bottom:1px solid var(--rule);text-align:center}
+/* status of a value: published, inferred, near a limit, assumed */
+.st{display:inline-block;font-family:var(--mono);font-size:13px;letter-spacing:.05em;text-transform:uppercase;padding:1px 8px;border-radius:99px;border:1.5px solid currentColor;white-space:nowrap}
+.st.pub{color:var(--ok)} .st.inf{color:var(--d1)} .st.prx{color:var(--amber)} .st.asm{color:var(--ink3);border-style:dashed}
+
+/* ---- figures from files ---- */
+.fig{display:flex;flex-direction:column;gap:8px;min-height:0;flex:1 1 0}
+.fig img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;object-position:left top;background:#fff}
+.fig.box img{border:1.5px solid var(--rule);border-radius:8px}
+/* a figure with region frames keeps its own size: the frames are in % of the box, so the image must fill it exactly */
+.fig>.figspot{flex:none}
+.fig .figspot>img{height:auto}
+
+/* ---- diagrams (inline SVG): engineering style, right angles, few words ---- */
+svg.dg{display:block;width:100%;height:auto;max-height:100%;min-height:0;flex:1 1 auto;font-family:var(--sans)}
+svg.dg .b{fill:#fff;stroke:var(--ink);stroke-width:2.5}
+svg.dg .b.our{fill:var(--accent-soft);stroke:var(--accent)}
+svg.dg .b.in{fill:var(--tint);stroke:var(--ink3)}
+svg.dg .b.pl{fill:#eef3f9;stroke:var(--d1)}
+svg.dg .w{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg.dg .w.r{stroke:var(--accent)} svg.dg .w.bl{stroke:var(--d1)} svg.dg .w.da{stroke-dasharray:8 7}
+svg.dg text{fill:var(--ink);font-size:22px}
+svg.dg text.h{font-weight:700;font-size:25px}
+svg.dg text.s{font-size:18px;fill:var(--ink2)}
+svg.dg text.m{font-family:var(--mono);font-size:16px;fill:var(--ink3);letter-spacing:.06em}
+svg.dg text.r{fill:var(--accent)} svg.dg text.bl{fill:var(--d1)}
+svg.dg .n{fill:var(--ink)} svg.dg text.nn{fill:#fff;font-family:var(--num);font-size:22px;font-weight:600}
+.figspot>svg.dg{max-height:none}
+/* region frame on a diagram: the numbered blocks beside it follow the frame */
+.blk[data-spot].spot-on{transform:none;box-shadow:none}
+.blk[data-spot].spot-on .blk-k{color:var(--accent)}
+.blk[data-spot].spot-dim{opacity:.3;filter:none}
+
+/* ---- small helpers ---- */
+.u-list{margin:0;padding-left:1.1em;font-size:24px;line-height:1.36;display:flex;flex-direction:column;gap:7px}
+.u-list.s{font-size:21px;gap:5px}
+.u-list li::marker{color:var(--ink3)}
+.u-list b{font-weight:600}
+.hint{font-family:var(--mono);font-size:16px;color:var(--ink3);letter-spacing:.04em}
+/* a result or a slide part that is not ready */
+.pend{border:2.5px dashed var(--amber);background:var(--amber-soft);border-radius:12px;padding:22px 28px;font-size:26px;line-height:1.4;color:var(--ink)}
+.pend b{color:var(--amber);font-family:var(--mono);font-size:17px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:8px}

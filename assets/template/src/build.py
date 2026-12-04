@@ -22,7 +22,7 @@ import offline
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 DECK = os.path.dirname(SRC)
-CSS = ["css/base.css", "css/chrome.css", "css/motion.css", "css/custom.css"]
+CSS = ["css/base.css", "css/chrome.css", "css/motion.css", "css/theme.css", "css/custom.css"]   # theme.css: optional, written by set_theme.py
 ENGINE_AFTER = ["js/anim.js", "js/transition.js", "js/tour.js", "js/presenter.js", "js/editor.js", "js/nbox.js", "js/deck.js"]   # after the deck scripts
 FORBIDDEN = re.compile(r"claude\.ai|anthropic|\bclaude\b", re.I)
 
@@ -53,10 +53,13 @@ def esc_script(text: str) -> str:
 
 def css(cfg: dict) -> str:
     tokens = "".join(f"{k}:{v};" for k, v in cfg["tokens"].items())
-    parts = [rd(n) for n in CSS]
+    names = [n for n in CSS if n != "css/theme.css" or os.path.exists(os.path.join(SRC, n))]
+    parts = [rd(n) for n in names]
     used = rd("slides.html") + (rd("figs.html") if os.path.exists(os.path.join(SRC, "figs.html")) else "")
-    if 'class="katex' in used:                                # formulas from figs_gen.tex(): fonts inlined, offline
-        parts.insert(-1, rd("katex/katex-embedded.css"))
+    # KaTeX CSS, fonts inlined (offline): for formulas from figs_gen.tex() and for a theme that sets its text in a KaTeX font.
+    # It comes before theme.css and custom.css, so they can restyle the formulas.
+    if 'class="katex' in used or "KaTeX_" in tokens:
+        parts.insert(len(parts) - (2 if "css/theme.css" in names else 1), rd("katex/katex-embedded.css"))
     if tokens:
         parts.insert(1, ":root{" + tokens + "}")
     return "\n".join(parts)

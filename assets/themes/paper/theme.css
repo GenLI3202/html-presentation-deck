@@ -1,0 +1,223 @@
+/* Theme "paper": a research talk set like a journal paper.
+   Computer Modern Roman for all text (KaTeX_Main, the same face as the formulas; build.py inlines it with the KaTeX CSS),
+   a running head with a rule (the place in the part at left, the parts at right), titles in regular weight,
+   an equation number (n) at the right of each formula row, the callout as a theorem ("Key point." run in, the
+   statement in italics), booktabs tables, a footnote rule above the sources, the page number centred at the foot.
+   The outline and the section pages look like the table of contents of a book.
+   Words that the theme writes itself are tokens: --t-abstract, --t-finding, --t-decision (set_theme.py sets them for zh). */
+
+:root{--fx-v:var(--accent); --fx-p:var(--d1); --fx-d:var(--d4)}
+
+/* ---------- type: one serif family ---------- */
+.slide{font-family:var(--sans)}
+.kick,.src,.ev,.label,.hint,.blk-k,.mx-tag,.st,.pg,.story,.take .tk-l,table.pt th,.zt,.nt-g h3 small,.mx-foot>div>b:first-child,.pend b,.ic-n,.ic-n::before,.ic-dec b::before{font-family:var(--sans)}
+.num,.kpi .v,.ic-num,table.pt td.n,.tl-i b,.ag-hd .n,.part-head b,.brk{font-family:var(--sans)}
+.t-mono{font-family:var(--mono)}
+b,strong{font-weight:700}
+.body-s{font-size:22.5px} .body-m{font-size:25px}
+
+/* ---------- running head ---------- */
+.slide:not(.s-title):not(.sec)::before{content:"";position:absolute;left:96px;right:96px;top:100px;height:1px;background:var(--ink)}
+.kick{font-size:22px;font-style:italic;letter-spacing:0;text-transform:none;color:var(--ink2);gap:12px}
+.kick i{color:var(--ink3);font-style:normal}
+.story{right:96px;top:64px;font-size:21px;letter-spacing:.06em;text-transform:none;font-variant-caps:all-small-caps;color:var(--ink3);gap:0}
+.story span{padding:0;border:0}
+.story span+span::before{content:"·";margin:0 .7em;color:var(--rule)}
+.story span.on{color:var(--ink);border:0;font-weight:400}
+.progress{display:none}
+
+/* ---------- title ---------- */
+h2.ttl{margin-top:32px;font-size:50px;font-weight:400;letter-spacing:-.005em;line-height:1.12}
+.slide:has(>.take.tr)>h2.ttl{max-width:1050px}
+.sub{font-size:27px;font-style:italic;color:var(--ink2);margin-top:10px}
+
+/* ---------- foot: footnote rule, sources, page number centred ---------- */
+.src{bottom:54px;padding-top:9px;font-size:17px;line-height:1.4;color:var(--ink2)}
+.src::before{content:"";position:absolute;left:0;top:0;width:200px;height:1px;background:var(--ink2)}
+.src b{font-weight:400;font-style:italic;color:var(--ink2)}
+.pg{top:auto;bottom:22px;left:0;right:0;text-align:center;font-size:19px;letter-spacing:.04em;color:var(--ink2)}
+.body{margin-bottom:108px}
+.body.with-take{margin-bottom:250px}
+.take{bottom:104px}
+.bdots,.slide:has(.take.tr) .bdots{top:auto;bottom:30px}
+.bdots i{width:9px;height:9px;border-width:1.5px;border-color:var(--ink3)}
+.bdots i.on{background:var(--ink);border-color:var(--ink)}
+
+/* ---------- tags: words in small capitals, no pills ---------- */
+.ev{font-size:18px;letter-spacing:.04em;text-transform:none;font-variant-caps:all-small-caps;border:0;padding:0;border-radius:0}
+.ev::before{content:"["} .ev::after{content:"]"}
+.st{font-size:19px;letter-spacing:.04em;text-transform:none;font-variant-caps:all-small-caps;border:0;padding:0;border-radius:0;font-weight:700}
+
+/* ---------- blocks: headings with a full stop, thin rules between ---------- */
+.cols>.blk+.blk{border-left:1px solid var(--rule);padding-left:32px}
+.cols>.blk{padding-right:32px}
+.rows>.blk+.blk{border-top:1px solid var(--rule)}
+.blk-k{font-size:23px;letter-spacing:0;text-transform:none;font-weight:700;color:var(--ink)}
+.blk-k::after{content:"."}
+.blk-k b{background:none;color:var(--accent);font-size:23px;padding:0;margin-right:2px;font-weight:700;border-radius:0}
+.blk-h{font-weight:700;font-size:27px}
+.blk.our{background:none;border-radius:0;border-left:2px solid var(--accent);padding:2px 0 2px 18px}
+.sepT{border-top:1px solid var(--rule)}
+.u-list{font-size:23.5px}
+.u-list li::marker{color:var(--ink)}
+.readlist li::marker{color:var(--ink)}
+.insbox{background:none;border-radius:0;border-left:2px solid var(--accent);padding:2px 0 2px 16px;font-style:italic}
+.insbox b{font-style:normal;color:var(--accent)}
+.hl{color:var(--accent)}
+
+/* ---------- callout: a theorem, "Key point." run in, the statement in italics ---------- */
+.take{display:block;background:#fff;border:1.5px solid var(--ink);border-radius:0;padding:16px 32px 18px;box-shadow:none}
+.take .tk-l{display:inline;font-size:34px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--accent);margin-right:.35em}
+.take .tk-l::after{content:"."}
+.take p{display:inline;font-size:34px;font-style:italic;font-weight:400;line-height:1.3}
+.take p b{font-style:normal;font-weight:700;color:var(--accent)}
+.take .tk-s{font-style:normal}
+.take.tr{border-left:1.5px solid var(--ink);padding:12px 22px 14px;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+.take.tr .tk-l,.take.tr p{font-size:25px}
+
+/* ---------- formula rows: equation labels at the right ---------- */
+.mx{counter-reset:eq}
+.mx-row>.mx-f::after{border-bottom:1px solid #e3e3e3}
+.mx-x{font-size:25px}
+.mx-x small{font-size:20.5px;font-style:italic}
+.mx-row>.mx-f{counter-increment:eq;padding:6px 78px 12px 0}
+.mx-row>.mx-x{padding:6px 0 12px}
+.cols .mx{grid-template-columns:max-content minmax(200px,1fr);column-gap:30px}
+.cols .mx-row>.mx-f{padding-right:50px}
+.cols .mx-tag::after{font-size:24px}
+/* the small labels under the boxes: serif like the text */
+.slide .katex .textsf{font-family:KaTeX_Main}
+.mx-tag{margin-bottom:4px;font-size:20px;font-style:italic;letter-spacing:0;text-transform:none;color:var(--ink2)}
+/* the tag stays at the left as a run-in label; the equation number (n) of the row sits at the right of the formula column */
+.mx-tag b{background:none;color:var(--ink);padding:0;border-radius:0;font-style:normal;font-variant-caps:all-small-caps;font-weight:700;font-size:22px;letter-spacing:.04em}
+.mx-tag b.p{background:none;color:var(--d1)} .mx-tag b.v{background:none;color:var(--accent)} .mx-tag b.o{background:none;color:var(--ink)}
+.mx-tag::after{content:"(" counter(eq) ")";position:absolute;right:0;top:50%;transform:translateY(-30%);font-size:28px;font-style:normal;color:var(--ink);letter-spacing:0;font-variant-caps:normal}
+.mx-foot{border-top:1.5px solid var(--ink)}
+.mx-foot>div>b:first-child{font-size:20px;letter-spacing:0;text-transform:none;font-style:italic;font-weight:400}
+.katex .fcolorbox{border-width:1.6px!important;border-radius:0}
+.katex .fcolorbox[style*="#c2412d"]{border-color:var(--fx-v)!important}
+.katex .fcolorbox[style*="#2f67a6"]{border-color:var(--fx-p)!important}
+.katex .fcolorbox[style*="#6b7785"]{border-color:var(--fx-d)!important}
+.katex [style*="color:#c2412d"]:not(.fcolorbox){color:var(--fx-v)!important}
+.katex [style*="color:#2f67a6"]:not(.fcolorbox){color:var(--fx-p)!important}
+.katex [style*="color:#6b7785"]:not(.fcolorbox){color:var(--fx-d)!important}
+.lg{font-size:18px;font-family:var(--sans)}
+.lg i{border-width:1.6px;border-radius:0}
+.lg .v{border-color:var(--fx-v)} .lg .p{border-color:var(--fx-p)} .lg .d{border-color:var(--fx-d)}
+
+/* line walk: a change bar at the left of the lit row, the other rows fade (data-spot on .mx-row or on its cells) */
+.mx-row>.mx-f::before{content:"";position:absolute;left:-22px;top:8px;bottom:14px;width:3px;background:var(--accent);opacity:0;transition:opacity .35s ease}
+.mx-row[data-spot]>*,.mx-row>[data-spot]{transition:opacity .35s ease}
+.mx-row.spot-dim>*,.mx-f.spot-dim,.mx-x.spot-dim{opacity:.28}
+.mx-row.spot-on>.mx-f::before,.mx-f.spot-on::before{opacity:1}
+.b-instant .mx-row>*,.b-instant .mx-row>.mx-f::before{transition:none!important}
+
+/* spotlight, region frame, text panels */
+.spot-on{transform:none;box-shadow:0 0 0 1.5px var(--ink)}
+.spot-dim{opacity:.28;filter:none}
+.ln.spot-on{box-shadow:inset 3px 0 0 var(--accent);background:none;border-radius:0}
+.figspot{border-radius:0}
+.figspot .fs{border:2.5px solid var(--accent);border-radius:0;box-shadow:0 0 0 4000px rgba(255,255,255,.76)}
+.bub{border:0;border-top:1.5px solid var(--ink);border-radius:0;background:#fff;padding:10px 0 0;gap:10px}
+.bub::before{display:none}
+.bub.hint{border-top:1px dashed var(--ink3)}
+.label{font-size:23px;letter-spacing:0;text-transform:none;font-weight:700;color:var(--ink)}
+.bub.hint .label{color:var(--ink3);font-weight:400;font-style:italic}
+
+/* ---------- notation groups: a rule on top, the heading in bold ---------- */
+.nt{column-gap:40px}
+.nt-g{background:none;border:0;border-top:2px solid var(--ink);border-radius:0;padding:12px 0 0}
+.nt-g.p{border-top-color:var(--d1)} .nt-g.v{border-top-color:var(--accent)} .nt-g.d{border-top-color:var(--d4)}
+.nt-g h3{font-size:26px;font-weight:700}
+.nt-g.p h3{color:var(--d1)} .nt-g.v h3{color:var(--accent)}
+.nt-g h3 small{font-size:19px;letter-spacing:0;text-transform:none;font-style:italic;color:var(--ink2)}
+.nt-g dl{font-size:20.5px}
+.nt-g dd b{font-weight:700}
+
+/* ---------- tables: booktabs ---------- */
+table.pt{font-size:22px}
+table.pt th{font-size:21px;letter-spacing:0;text-transform:none;font-weight:700;color:var(--ink);border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+table.pt td{border-bottom:0}
+table.pt tr:last-child td{border-bottom:2px solid var(--ink)}
+table.pt td.k{font-weight:700}
+table.pt td.n{font-weight:400}
+table.pt.s{font-size:21px}
+
+/* ---------- figures ---------- */
+.fig.box img{border:1px solid var(--rule);border-radius:0}
+.figcap{font-style:normal;font-size:19px;border-left:0;padding-left:0;color:var(--ink2)}
+svg.dg{font-family:var(--sans)}
+.pend{border:1.2px dashed var(--ink3);background:none;border-radius:0;font-size:24px;font-style:italic}
+.pend b{color:var(--amber);font-size:21px;letter-spacing:0;text-transform:none;font-style:normal}
+
+/* ---------- conclusion cards: findings ---------- */
+.icards{gap:36px}
+.icards article{border:0;border-top:2px solid var(--ink);border-radius:0;background:none}
+.ic-top{padding:14px 0 12px}
+.ic-n{font-size:21px;font-style:italic;font-weight:400;color:var(--ink2)}
+.ic-n::before{content:var(--t-finding,"Finding ");font-size:21px;letter-spacing:0}
+.ic-top h3{font-size:28px;font-weight:700}
+.ic-top h3 em{font-style:italic}
+.ic-why{border-left-color:var(--rule);font-size:20px}
+.ic-num{font-weight:400;border-top:1px solid var(--rule)}
+.ic-top p{font-size:19px}
+.ic-dec{background:none;color:var(--ink);border-top:1px solid var(--ink);padding:10px 0 0}
+.ic-dec b{color:var(--accent);font-size:23px}
+.ic-dec b::before{content:var(--t-decision,"Decision");font-style:italic;font-weight:400;color:var(--ink2);font-size:19px;letter-spacing:0}
+.ic-dec p{color:var(--ink2);font-size:18.5px}
+.icards .pend{font-size:22px;margin-top:6px}
+
+/* ---------- title page: an article title block with an abstract ---------- */
+.s-title .main{left:160px;right:160px;width:auto;top:170px;text-align:center}
+.s-title h1{font-size:76px!important;font-weight:400;line-height:1.14;letter-spacing:-.005em}
+.s-title h1 span{color:var(--ink)}
+.s-title .tag{font-size:30px;font-style:italic;margin:30px auto 0;max-width:1300px}
+.s-title .who{left:0;right:0;bottom:auto;top:560px;text-align:center;font-size:32px;line-height:1.45}
+.s-title .who b{font-weight:400}
+.s-title .who .mut{font-size:25px;font-style:italic}
+.s-title .kick{left:0;right:0;top:680px;justify-content:center;font-size:25px;font-style:normal;color:var(--ink2)}
+.s-title .pull{left:420px;right:420px;width:auto;bottom:120px;font-size:24px;line-height:1.42;text-align:justify;border-left:0;padding:0;color:var(--ink)}
+.s-title .pull::before{content:var(--t-abstract,"Abstract");display:block;text-align:center;font-weight:700;font-size:23px;margin-bottom:8px}
+
+/* ---------- outline and section pages: a book table of contents (ol.toc) ---------- */
+.toc{list-style:none;margin:0;padding:0}
+.toc>li{display:flex;flex-wrap:wrap;align-items:baseline;padding:10px 0;color:var(--ink)}
+.toc>li>b{order:0;width:76px;flex:none;font-weight:400;color:inherit}
+.toc-t{order:1;font-size:33px}
+.toc>li::before{content:"";order:2;flex:1 1 40px;margin:0 16px;border-bottom:2px dotted var(--ink3);position:relative;top:-.3em}
+.toc>li>em{order:3;font-style:normal;font-size:24px;color:var(--ink2)}
+.toc>li>b{font-size:33px}
+.toc-c{order:4;flex-basis:100%;padding-left:76px;font-size:22px;font-style:italic;color:var(--ink2);margin-top:4px}
+.toc-c strong{font-style:normal;font-weight:700;color:var(--accent)}
+.toc ul{order:5;flex-basis:100%;list-style:none;margin:6px 0 0;padding:0 0 0 76px;display:flex;flex-wrap:wrap;font-size:21px;color:var(--ink2)}
+.toc ul li+li::before{content:"·";margin:0 .6em;color:var(--ink3)}
+.outline .toc.full{max-width:1500px;margin-top:6px}
+.outline .toc.full>li{padding:12px 0 14px}
+/* section page */
+.slide.sec{padding:0 96px;justify-content:center;align-items:center}
+.sec-hd{text-align:center;margin-top:-20px}
+.sec-no{font-size:27px;letter-spacing:.12em;font-variant-caps:all-small-caps;color:var(--ink2)}
+.sec-t{margin:8px 0 0;font-size:92px;font-weight:400;line-height:1.05}
+.sec-q{font-size:29px;font-style:italic;color:var(--ink2);margin:18px auto 0;max-width:1240px}
+.sec-hd::after{content:"";display:block;width:140px;height:1px;background:var(--ink);margin:38px auto 0}
+.sec .toc{width:1120px;margin-top:34px}
+.sec .toc>li:not(.now) ul{display:none}
+.sec .toc>li.done{color:var(--ink3)}
+.sec .toc>li.done>em{color:var(--ink3)}
+.sec .toc>li.now .toc-t,.sec .toc>li.now>b{font-weight:700}
+.sec .toc>li.now>b{color:var(--accent)}
+.sec .toc>li.now>em{color:var(--ink)}
+.sec .toc>li.now ul{display:block;padding-left:76px;font-size:25px;font-style:italic;color:var(--ink2);margin-top:8px}
+.sec .toc>li.now ul li{padding:3px 0}
+.sec .toc>li.now ul li::before,.sec .toc>li.now ul li+li::before{content:"§ ";margin:0;font-style:normal;color:var(--ink3)}
+/* entry: the part name fades in; the part just given turns grey; the sections of the new part come in one by one */
+.slide.sec.on .sec-hd{animation:c-sec-hd .5s ease both}
+.slide.sec.on .toc>li.done{animation:c-sec-done .5s ease .05s both}
+.slide.sec.on .toc>li.now ul li{animation:c-sec-li .35s ease both}
+.slide.sec.on .toc>li.now ul li:nth-child(1){animation-delay:.12s} .slide.sec.on .toc>li.now ul li:nth-child(2){animation-delay:.2s}
+.slide.sec.on .toc>li.now ul li:nth-child(3){animation-delay:.28s} .slide.sec.on .toc>li.now ul li:nth-child(4){animation-delay:.36s}
+@keyframes c-sec-hd{from{opacity:0}to{opacity:1}}
+@keyframes c-sec-done{from{color:var(--ink)}to{color:var(--ink3)}}
+@keyframes c-sec-li{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.sec.on *{animation:none!important}}
+@media print{.slide.sec *{animation:none!important}}

@@ -66,13 +66,26 @@ def legend(y: int, w: int, items: Iterable[str]) -> str:
     return s
 
 
+# Formula macros: a component in a coloured box with a small label under it (used by the beamer and paper themes).
+#   \\cx{label}{math}  red   = a decision variable
+#   \\cb{label}{math}  blue  = a given input (parameter, request, measured state)
+#   \\cg{label}{math}  grey  = a quantity derived from the two
+# Colours are hex digits without "#": inside a macro body "#" starts an argument number. The themes recolour the boxes.
+def _box(colour: str) -> str:
+    return "\\underset{\\textcolor{%s}{\\textsf{\\scriptsize #1}}}{\\fcolorbox{%s}{white}{$\\displaystyle #2$}}" % (colour, colour)
+
+
+TEX_MACROS = {"\\cx": _box("c2412d"), "\\cb": _box("2f67a6"), "\\cg": _box("6b7785")}
+
+
 def tex(items: list, display: bool = True) -> list:
     """Render TeX strings to KaTeX HTML at build time (needs node; no runtime script, works offline).
     Use it for formulas in reference figures and on slides; build.py adds the KaTeX CSS when it finds the output.
     Write units and named superscripts with \\mathrm{} (P^{\\mathrm{grid}}), or they render as italic products."""
     js = ("const k=require(process.argv[1]);const a=JSON.parse(require('fs').readFileSync(0,'utf8'));"
-          "process.stdout.write(JSON.stringify(a.map(t=>k.renderToString(t,{displayMode:%s,throwOnError:true,output:'html'}))));"
-          % ("true" if display else "false"))
+          "const m=%s;"
+          "process.stdout.write(JSON.stringify(a.map(t=>k.renderToString(t,{displayMode:%s,throwOnError:true,output:'html',macros:Object.assign({},m)}))));"
+          % (json.dumps(TEX_MACROS), "true" if display else "false"))
     r = subprocess.run(["node", "-e", js, KATEX], input=json.dumps(items), capture_output=True, text=True, check=True)
     return json.loads(r.stdout)
 

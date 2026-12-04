@@ -1,0 +1,36 @@
+{
+  "label": "Classic Beamer",
+  "about": "Structure blue, navigation bar on top, three-part footline, blocks with title bars, the callout as an alert block. Computer Modern Sans.",
+  "fonts": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap",
+  "tokens": {
+    "--paper": "#ffffff",
+    "--ink": "#16161d",
+    "--ink2": "#45465a",
+    "--ink3": "#7a7b8e",
+    "--rule": "#d7d9ef",
+    "--tint": "#f1f2f9",
+    "--tint2": "#e4e6f3",
+    "--accent": "#c0262d",
+    "--accent-soft": "#fbe7e6",
+    "--amber": "#a35f00",
+    "--amber-soft": "#fbf0dc",
+    "--ok": "#2b7a3e",
+    "--d1": "#2f67a6",
+    "--d2": "#6b4aa8",
+    "--d3": "#d9691c",
+    "--d4": "#6b7785",
+    "--sans": "\"KaTeX_SansSerif\",\"Latin Modern Sans\",\"CMU Sans Serif\",\"Helvetica Neue\",Arial,sans-serif",
+    "--mono": "\"IBM Plex Mono\",ui-monospace,Menlo,monospace",
+    "--num": "\"KaTeX_SansSerif\",\"Helvetica Neue\",Arial,sans-serif"
+  },
+  "tokens_zh": {
+    "--sans": "\"KaTeX_SansSerif\",\"Helvetica Neue\",Arial,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans SC\",sans-serif",
+    "--t-insight": "\"洞察 \"",
+    "--t-decision": "\"决定\""
+  },
+  "defaults": {
+    "--foot-l": "Author · Group",
+    "--foot-c": "{title}",
+    "--foot-r": "Month Year"
+  }
+}
